@@ -28,7 +28,10 @@ EMOJI = "\U0001fa78"
 
 
 def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    # An empty MAKEFUN_OUTPUT_DIR must fall back to /output: Path("") would
+    # resolve to the working directory ("/" in the grader, read-only), and the
+    # write would fail instead of producing entry.txt.
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(EMOJI, encoding="utf-8")
 
